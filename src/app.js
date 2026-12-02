@@ -4,9 +4,11 @@ const { exec } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 const express = require("express");
+const helmet = require("helmet");
 const mysql = require("mysql2");
 
 const app = express();
+app.use(helmet());
 const db = mysql.createConnection({
   host: "localhost",
   user: "demo",
